@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Informasi Klinik</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<header class="bg-blue-600 text-white p-5 text-center">
+    <h1 class="text-3xl font-bold">
+        🏥 Sistem Informasi Klinik
+    </h1>
+    <p>Pendaftaran - Pemeriksaan - Pembayaran</p>
+</header>
+
+
+<div class="container mx-auto p-5">
+
+
+<!-- PENDAFTARAN -->
+<div class="bg-white rounded-xl shadow p-5 mb-6">
+
+<h2 class="text-xl font-bold mb-4">
+📋 Pendaftaran Pasien
+</h2>
+
+
+<div class="grid md:grid-cols-2 gap-4">
+
+
+<input id="nama" 
+class="border p-2 rounded"
+placeholder="Nama Pasien">
+
+
+<input id="umur"
+class="border p-2 rounded"
+placeholder="Umur">
+
+
+<select id="jk"
+class="border p-2 rounded">
+
+<option>Laki-laki</option>
+<option>Perempuan</option>
+
+</select>
+
+
+<input id="hp"
+class="border p-2 rounded"
+placeholder="No HP">
+
+
+<input id="keluhan"
+class="border p-2 rounded"
+placeholder="Keluhan">
+
+
+</div>
+
+
+<button onclick="daftar()"
+class="bg-blue-600 text-white px-5 py-2 rounded mt-4">
+
+Daftar & Ambil Nomor Antrian
+
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- ANTRIAN -->
+
+<div class="bg-white shadow rounded-xl p-5 mb-6">
+
+<h2 class="text-xl font-bold mb-4">
+🎫 Daftar Antrian
+</h2>
+
+
+<table class="w-full border">
+
+<thead class="bg-gray-200">
+
+<tr>
+<th class="border p-2">No</th>
+<th class="border p-2">Antrian</th>
+<th class="border p-2">Nama</th>
+<th class="border p-2">Keluhan</th>
+<th class="border p-2">Status</th>
+</tr>
+
+</thead>
+
+
+<tbody id="tabelAntrian">
+
+</tbody>
+
+
+</table>
+
+</div>
+
+
+
+
+
+<!-- DOKTER -->
+
+<div class="bg-white shadow rounded-xl p-5 mb-6">
+
+
+<h2 class="text-xl font-bold mb-4">
+👨‍⚕️ Pemeriksaan Dokter
+</h2>
+
+
+<select id="pilihPasien"
+class="border p-2 rounded w-full mb-3">
+
+</select>
+
+
+<textarea id="diagnosa"
+class="border p-2 rounded w-full"
+placeholder="Masukkan diagnosa"></textarea>
+
+
+
+<input id="obat"
+class="border p-2 rounded w-full mt-3"
+placeholder="Obat">
+
+
+<input id="biaya"
+class="border p-2 rounded w-full mt-3"
+placeholder="Biaya">
+
+
+<button onclick="simpanDiagnosa()"
+class="bg-green-600 text-white px-5 py-2 rounded mt-3">
+
+Simpan Pemeriksaan
+
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- PEMBAYARAN -->
+
+
+<div class="bg-white shadow rounded-xl p-5">
+
+
+<h2 class="text-xl font-bold mb-4">
+💰 Pembayaran
+</h2>
+
+
+<div id="pembayaran">
+
+Belum ada transaksi
+
+</div>
+
+
+<button onclick="cetak()"
+class="bg-purple-600 text-white px-5 py-2 rounded mt-4">
+
+Cetak Struk
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let pasien = [];
+
+let nomor = 1;
+
+
+
+
+
+function daftar(){
+
+
+let data = {
+
+id: pasien.length,
+
+antrian:"A00"+nomor,
+
+nama:
+document.getElementById("nama").value,
+
+umur:
+document.getElementById("umur").value,
+
+jk:
+document.getElementById("jk").value,
+
+hp:
+document.getElementById("hp").value,
+
+keluhan:
+document.getElementById("keluhan").value,
+
+diagnosa:"",
+obat:"",
+biaya:0,
+
+status:"Menunggu"
+
+};
+
+
+
+pasien.push(data);
+
+nomor++;
+
+
+tampilkan();
+
+
+alert(
+"Berhasil daftar! Nomor Antrian : "
++data.antrian
+);
+
+
+}
+
+
+
+
+
+function tampilkan(){
+
+
+let tabel="";
+
+let select="";
+
+
+pasien.forEach((p,index)=>{
+
+
+tabel += `
+
+<tr>
+
+<td class="border p-2">
+${index+1}
+</td>
+
+<td class="border p-2 font-bold">
+${p.antrian}
+</td>
+
+
+<td class="border p-2">
+${p.nama}
+</td>
+
+
+<td class="border p-2">
+${p.keluhan}
+</td>
+
+
+<td class="border p-2">
+${p.status}
+</td>
+
+
+</tr>
+
+`;
+
+
+
+select +=`
+
+<option value="${index}">
+${p.antrian} - ${p.nama}
+</option>
+
+`;
+
+
+
+});
+
+
+document.getElementById(
+"tabelAntrian"
+).innerHTML=tabel;
+
+
+document.getElementById(
+"pilihPasien"
+).innerHTML=select;
+
+
+}
+
+
+
+
+
+
+function simpanDiagnosa(){
+
+
+let id =
+document.getElementById(
+"pilihPasien"
+).value;
+
+
+
+pasien[id].diagnosa =
+document.getElementById(
+"diagnosa"
+).value;
+
+
+
+pasien[id].obat =
+document.getElementById(
+"obat"
+).value;
+
+
+
+pasien[id].biaya =
+document.getElementById(
+"biaya"
+).value;
+
+
+
+pasien[id].status =
+"Selesai Pemeriksaan";
+
+
+
+document.getElementById(
+"pembayaran"
+).innerHTML=`
+
+<h3 class="font-bold">
+${pasien[id].nama}
+</h3>
+
+<p>
+Antrian :
+${pasien[id].antrian}
+</p>
+
+<p>
+Diagnosa :
+${pasien[id].diagnosa}
+</p>
+
+<p>
+Obat :
+${pasien[id].obat}
+</p>
+
+
+<p class="font-bold">
+Total :
+Rp ${pasien[id].biaya}
+</p>
+
+`;
+
+
+
+tampilkan();
+
+
+}
+
+
+
+
+function cetak(){
+
+window.print();
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
